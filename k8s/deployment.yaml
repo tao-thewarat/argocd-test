@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-web
+  labels:
+    app: test-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-web
+  template:
+    metadata:
+      labels:
+        app: test-web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: web-content
+          mountPath: /usr/share/nginx/html
+      volumes:
+      - name: web-content
+        configMap:
+          name: test-web-index
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: test-web-index
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head><title>Hello from ArgoCD</title></head>
+    <body>
+      <h1>Deployed by ArgoCD 🚀</h1>
+    </body>
+    </html>
