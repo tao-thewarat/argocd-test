@@ -37,6 +37,6 @@ data:
     <html>
     <head><title>Hello from ArgoCD</title></head>
     <body>
-      <h1>Deployed by ArgoCD 🚀</h1>
+      <h1>Deployed by ArgoCD V2</h1>
     </body>
     </html>
